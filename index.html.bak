@@ -1,0 +1,70 @@
+<!-- STREETKINGS360 Bot Widget -->
+<div id="streetking-bot" style="
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 320px;
+  height: 420px;
+  background: #111;
+  border: 2px solid #ff0000;
+  border-radius: 12px;
+  box-shadow: 0 0 20px #ff0000;
+  font-family: 'Arial', sans-serif;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+">
+  <div style="background:#000; padding:10px; text-align:center; font-weight:bold; color:#ff0000;">
+    STREETKINGS360 🔥 BOT
+  </div>
+  <div id="chat-window" style="flex:1; padding:10px; overflow-y:auto; font-size:14px;">
+    <!-- Messages will appear here -->
+  </div>
+  <div style="display:flex; border-top:1px solid #333;">
+    <input id="user-input" type="text" placeholder="Type your message..."
+      style="flex:1; padding:10px; border:none; background:#222; color:#fff;">
+    <button onclick="sendMessage()" style="background:#ff0000; border:none; padding:10px; color:#fff; font-weight:bold;">
+      ➤
+    </button>
+  </div>
+</div>
+
+<script>
+async function sendMessage() {
+  const input = document.getElementById("user-input");
+  const chat = document.getElementById("chat-window");
+
+  if(!input.value.trim()) return;
+
+  // Show user message
+  let userMsg = document.createElement("div");
+  userMsg.style.color = "#0f0";
+  userMsg.textContent = "👤: " + input.value;
+  chat.appendChild(userMsg);
+
+  // Send to backend bot.php
+  try {
+    let res = await fetch("bot.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: input.value })
+    });
+    let data = await res.json();
+
+    // Show bot reply
+    let botMsg = document.createElement("div");
+    botMsg.style.color = "#ff0000";
+    botMsg.textContent = "🤖: " + data.reply;
+    chat.appendChild(botMsg);
+  } catch (err) {
+    let errorMsg = document.createElement("div");
+    errorMsg.style.color = "#f00";
+    errorMsg.textContent = "⚠️ Bot failed to respond.";
+    chat.appendChild(errorMsg);
+  }
+
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>

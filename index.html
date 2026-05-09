@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STREETKINGS — Premium Modded Mobile Games</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Russo+One&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      background: #0a0b0f;
+      color: #e6e9ef;
+      font-family: Inter, sans-serif;
+    }
+
+    header {
+      background: url('https://i.postimg.cc/90BDRhB6/Be-The-Hero-Of-Your-Own-Story.jpg') center/cover no-repeat;
+      padding: 80px 20px;
+      text-align: center;
+      color: #fff;
+      position: relative;
+    }
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10,11,15,0.65), rgba(10,11,15,0.3));
+    }
+    header .inner { position: relative; z-index: 1; }
+    header h1 {
+      font-family: 'Russo One', sans-serif;
+      font-size: 42px;
+      background: linear-gradient(90deg,#00fff5,#ff3b77);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    #search {
+      width: 90%;
+      margin: 20px auto;
+      display: block;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      background: #12141b;
+      color: #fff;
+    }
+
+    .card {
+      background: #12141b;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,255,255,0.3);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px #00fff5;
+    }
+    .card img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      background-color: #000;
+      border-bottom: 2px solid #00fff5;
+    }
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #00fff5;
+      color: #000;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+    .content { padding: 15px; }
+    .row { display: flex; justify-content: space-between; align-items: center; }
+    .name { font-weight: 600; }
+    .stars { color: #ff3b77; }
+    .meta { font-size: 13px; color: #9aa0aa; margin: 5px 0; }
+    .tags .tag {
+      display: inline-block;
+      background: #222;
+      color: #00fff5;
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin: 3px;
+      font-size: 12px;
+    }
+    .cta { margin-top: 10px; }
+    .cta a {
+      display: inline-block;
+      margin: 5px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .cta .ghost { background: #333; color: #fff; }
+    .cta .primary { background: #00fff5; color: #000; }
+
+    footer {
+      text-align: center;
+      color: #aaa;
+      padding: 20px;
+      font-size: 14px;
+    }
+
+    #followModal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+    #followModal .box {
+      background: #111;
+      border-radius: 12px;
+      padding: 20px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 0 25px #00fff5;
+    }
+    .tiktok-btn, .instagram-btn {
+      display: inline-block;
+      margin: 10px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 10px 15px;
+      border-radius: 8px;
+    }
+    .tiktok-btn {
+      background: linear-gradient(90deg,#ff0050,#ff7f50);
+      box-shadow: 0 0 15px #ff0050;
+    }
+    .instagram-btn {
+      background: linear-gradient(90deg,#833ab4,#fd1d1d,#fcb045);
+      box-shadow: 0 0 15px #fd1d1d;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="inner">
+      <h1>STREETKINGS</h1>
+      <p>Unlock Premium Mobile Games • Fast, Clean, Bold</p>
+      <p>Experience Your Favorite Games on Mobile!</p>
+    </div>
+  </header>
+
+  <input id="search" type="text" placeholder="Search games..." />
+
+  <div id="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;padding:20px;"></div>
+
+  <div id="followModal">
+    <div class="box">
+      <h2 style="color:#00fff5;">🔥 Follow Us First 🔥</h2>
+      <p style="color:#fff;">Ili kufungua game, lazima ufuate socials zetu:</p>
+      <a href="https://www.tiktok.com/@toxic_vinny360" target="_blank" class="tiktok-btn">TikTok</a>
+      <a href="https://www.instagram.com/streetkings360" target="_blank" class="instagram-btn">Instagram</a>
+      <br><br>
+      <button id="unlockBtn" style="background:#00fff5;color:#000;font-weight:bold;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;">✔️ Nimefuata, Unlock Game</button>
+      <br><br>
+      <button onclick="document.getElementById('followModal').style.display='none'" style="background:#333;color:#fff;border:none;padding:8px 15px;border-radius:8px;cursor:pointer;">Cancel</button>
+    </div>
+  </div>
+  
+  <!-- Game Info Modal -->
+<div id="infoModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);justify-content:center;align-items:center;z-index:9999;">
+  <div style="background:#111;border-radius:12px;padding:20px;width:340px;text-align:center;box-shadow:0 0 25px #00fff5;">
+    <h2 id="infoTitle" style="color:#00fff5;"></h2>
+    <img id="infoImage" src="" alt="" style="width:100%;border-radius:8px;margin:10px 0;">
+    <p id="infoDetails" style="color:#ccc;font-size:14px;white-space:pre-line;"></p>
+    <button onclick="document.getElementById('infoModal').style.display='none'" style="background:#333;color:#fff;border:none;padding:8px 15px;border-radius:8px;cursor:pointer;">Close</button>
+  </div>
+</div>
+
+<script>
+const games = [
+  {name:"Prototype 2 Mobile",icon:"https://i.postimg.cc/sgg40Tz9/610057-front.jpg",rating:4,platforms:["Google Play","Apple"],version:"v1.2.5",size:"2.1 GB",badge:"Action",
+   description:"Prototype 2 is an open-world action game where you play as Sgt. James Heller, a soldier infected with the Blacklight virus. Your mission is to take revenge on Alex Mercer, the original Prototype. Use superhuman powers, leap across buildings, and transform your body into deadly weapons.",downloadUrl:"#",infoUrl:"#"},
+  {name:"Need For Speed Mobile",icon:"https://i.ibb.co/wZbqZrWm/Fiyk-DJVdy-9ytfua-DCBB1-Mm-HNTH.jpg",rating:4,platforms:["Google Play","Apple"],version:"v1.3.0",size:"1.2 GB",badge:"Racing",
+   description:"Need for Speed Mobile is a high-adrenaline racing game. Drive luxury cars, race through city streets, and escape the police while upgrading your vehicle with performance and style mods.",downloadUrl:"#",infoUrl:"#"},
+  {name:"Call of Duty Mobile",icon:"https://i.ibb.co/4gmNk2V3/unnamed.jpg",rating:4,platforms:["Google Play","Apple"],version:"v1.0.3095",size:"2.4 GB",badge:"Shooter",
+   description:"Call of Duty Mobile brings modern combat to your phone. Play modes like Battle Royale, Team Deathmatch, and Sniper vs Sniper, with iconic weapons and maps from the COD franchise.",downloadUrl:"#",infoUrl:"#"},
+  {name:"REMATCH Mobile",icon:"https://i.ibb.co/WhRrL4q/e4332432c1be791e1c1d624ebe544f76e2b1bb23b7211424.jpg",rating:4,platforms:["Google Play","Apple"],version:"v1.16.4",size:"800 MB",badge:"Sports",
+   description:"REMATCH Mobile is a competitive sports PvP game where you can challenge friends in football, basketball, and other matches. It features a neon interface and fast-paced gameplay.",downloadUrl:"#",infoUrl:"#"},
+  {name:"League of Legends Mobile",icon:"https://i.ibb.co/R976Nd2/lol.jpg",rating:5,platforms:["Google Play","Apple"],version:"v1.656.386.0",size:"3.1 GB",badge:"MOBA",
+   description:"League of Legends Mobile (Wild Rift) is the mobile version of the world’s most popular MOBA. Choose your champion, team up, and attack the enemy base with fast strategies and unique skills.",downloadUrl:"#",infoUrl:"#"},
+  {name:"God of War Mobile",icon:"https://i.ibb.co/HDnzRsJ/gow.jpg",rating:4,platforms:["Google Play","Apple"],version:"v1.0.0",size:"2.7 GB",badge:"Adventure",
+   description:"God of War Mobile follows Kratos and his son Atreus through the world of Norse gods. It mixes brutal combat, a father-son story, and breathtaking landscapes.",downloadUrl:"#",infoUrl:"#"},
+  {name:"Spider-Man 2 Mobile",icon:"https://i.ibb.co/McjvCfj/spiderman2.png",rating:4,platforms:["Google Play","Apple"],version:"v0.32.0.0",size:"1.9 GB",badge:"Superhero",
+   description:"Spider-Man 2 Mobile lets you swing through New York as Peter Parker and Miles Morales. Fight villains like Venom using web-swinging and unique combos.",downloadUrl:"#",infoUrl:"#"},
+  {name:"Wolverine Mobile",icon:"https://i.ibb.co/VWmMFDvW/wolvrine.jpg",rating:4,platforms:["Google Play","Apple"],version:"v1.3.0",size:"1.5 GB",badge:"Superhero",
+   description:"Wolverine Mobile puts you in the claws of Logan. Slash through enemies, heal rapidly, and uncover a gritty storyline full of mutants and danger.",downloadUrl:"#",infoUrl:"#"},
+  {name:"The Last of Us Mobile",icon:"https://i.ibb.co/tLx5P3D/tlou-1.jpg",rating:4,platforms:["Google Play","Apple"],version:"v1.16.4",size:"2.8 GB",badge:"Survival",
+   description:"The Last of Us Mobile tells the emotional journey of Joel and Ellie in a post-apocalyptic world. Survive against infected and hostile humans while experiencing one of gaming’s most powerful stories.",downloadUrl:"#",infoUrl:"#"},
+  {name:"Horizon Zero Dawn Mobile",icon:"https://i.ibb.co/n0tBVMs/horizon.jpg",rating:4,platforms:["Google Play","Apple"],version:"v1.0.3095",size:"2.2 GB",badge:"Open World",
+   description:"Horizon Zero Dawn Mobile lets you play as Aloy, a hunter in a world dominated by robotic creatures. Explore vast landscapes, uncover mysteries, and fight mechanical beasts.",downloadUrl:"#",infoUrl:"#"},
+  {name:"Red Dead Redemption 2 Mobile",icon:"https://i.ibb.co/kDmVtwv/rdr2-1.jpg",rating:5,platforms:["Google Play","Apple"],version:"v1.656.386.0",size:"3.5 GB",badge:"Premium",
+   description:"Red Dead Redemption 2 Mobile immerses you in the life of Arthur Morgan, an outlaw in the dying days of the Wild West. Experience a rich story, open-world exploration, and cinematic gunfights.",downloadUrl:"#",infoUrl:"#"},
+  {name:"Fortnite Mobile",icon:"https://i.ibb.co/W5j9ZXx/fortnite.jpg",rating:4,platforms:["Google Play","Apple"],version:"v0.32.0.0",size:"2.9 GB",badge:"Battle Royale",
+   description:"Fortnite Mobile is the ultimate battle royale experience. Build structures, fight against 100 players, and survive to be the last one standing in colorful, fast-paced matches.",downloadUrl:"#",infoUrl:"#"},
+  {name:"Assassin's Creed Mobile",icon:"https://i.ibb.co/0jfpcKqv/Assassin-s-Creed-III-Game-Cover.jpg",rating:4,platforms:["Google Play","Apple"],version:"v1.0.0",size:"1.8 GB",badge:"Stealth",
+   description:"Assassin’s Creed Mobile takes you to the American Revolution as Connor Kenway, an assassin with traditional weapons and stealth skills. Explore a vast world, eliminate targets silently, and uncover the Templar conspiracy.",downloadUrl:"#",infoUrl:"#"},
+  {name:"Roblox Mod",icon:"https://i.ibb.co/k92hJwF/roblox.png",rating:4,platforms:["Google Play","Apple"],version:"v1.3.0",size:"150 MB",badge:"MOD",
+   description:"Roblox Mod Mobile gives you access to millions of user-created worlds. Build, play, and share experiences with friends in a limitless sandbox.",downloadUrl:"#",infoUrl:"#"},
+  {name:"GTA 4 Mobile",icon:"https://i.ibb.co/Mcfhc3g/gta4-1.jpg",rating:4,platforms:["Google Play","Apple"],version:"v1.16.4",size:"1.7 GB",badge:"Classic",
+   description:"GTA 4 Mobile follows Niko Bellic, an immigrant seeking the American Dream in Liberty City. Experience crime, betrayal, and freedom in an open-world classic.",downloadUrl:"#",infoUrl:"#"}
+];
+
+// Render cards
+const grid = document.getElementById('grid');
+function renderCards(list){
+  grid.innerHTML = '';
+  list.forEach(g=>{
+    const card=document.createElement('article');
+    card.className='card';
+    card.innerHTML=`
+      <div class="thumb" onclick="requireFollow('${g.name}')">
+        <span class="badge">${g.badge}</span>
+        <img src="${g.icon}" alt="${g.name}">
+      </div>
+      <div class="content">
+        <div class="row">
+          <div class="name">${g.name}</div>
+          <div class="stars">${"★".repeat(g.rating)}${"☆".repeat(5-g.rating)}</div>
+        </div>
+        <div class="meta">Version: ${g.version} • Size: ${g.size}</div>
+        <div class="tags">${g.platforms.map(p=>`<span class="tag">${p}</span>`).join('')}</div>
+        <div class="cta">
+          <a class="ghost" href="#" onclick="showInfo('${g.name}')">More info</a>
+          <a class="primary" href="#" onclick="requireFollow('${g.name}')">Download</a>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+renderCards(games);
+
+// Search filter
+const search = document.getElementById('search');
+search.addEventListener('input', () => {
+  const q = search.value.toLowerCase();
+  const filtered = games.filter(g => g.name.toLowerCase().includes(q));
+  renderCards(filtered);
+});
+
+// Follow modal logic (English)
+let pendingGame = null;
+function requireFollow(gameName) {
+  pendingGame = gameName;
+  document.getElementById('followModal').style.display = 'flex';
+}
+document.getElementById('unlockBtn').addEventListener('click', () => {
+  if (pendingGame) {
+    const msg = encodeURIComponent(`Hello StreetKings Team! I followed TikTok & Instagram. Please send me the link for: ${pendingGame}`);
+    window.open(`https://wa.me/255628049786?text=${msg}`, '_blank');
+    document.getElementById('followModal').style.display = 'none';
+    pendingGame = null;
+  }
+});
+
+// Game Info modal logic
+function showInfo(gameName) {
+  const game = games.find(g => g.name === gameName);
+  if (game) {
+    document.getElementById('infoTitle').innerText = game.name;
+    document.getElementById('infoImage').src = game.icon;
+    document.getElementById('infoDetails').innerText =
+      `${game.description}\n\nVersion: ${game.version}\nSize: ${game.size}\nCategory: ${game.badge}\nPlatforms: ${game.platforms.join(', ')}`;
+    document.getElementById('infoModal').style.display = 'flex';
+  }
+}
+</script>
+</body>
+</html>
+<!-- Contact Form -->
+<div class="email-badge" style="background:#12141b; border:1px solid #00ffd5; border-radius:14px; padding:20px; max-width:500px; margin:30px auto; text-align:center; box-shadow:0 0 12px #00ffd5;">
+  <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:10px;">
+    <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email" style="width:22px; height:22px; filter:drop-shadow(0 0 4px #00ffd5);" />
+    <div style="font-size:15px; font-weight:700; color:#00ffd5;">Send us a Message</div>
+  </div>
+
+  <form id="contactForm" style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
+    <input type="text" name="name" placeholder="Your Name" required
+      style="padding:10px; border-radius:8px; border:none; background:#222; color:#fff;">
+    <input type="email" name="email" placeholder="Your Email" required
+      style="padding:10px; border-radius:8px; border:none; background:#222; color:#fff;">
+    <textarea name="message" placeholder="Your Message..." required
+      style="padding:10px; border-radius:8px; border:none; background:#222; color:#fff; min-height:80px;"></textarea>
+    <button id="sendBtn" type="submit" style="background:#00ffd5; color:#111; font-weight:bold; padding:10px; border:none; border-radius:8px; cursor:pointer;">
+      Send
+    </button>
+  </form>
+
+  <p style="margin-top:10px; font-size:13px; color:#cbd2db;">
+    We respond quickly and respectfully to all messages.
+  </p>
+</div>
+
+<!-- EmailJS Script -->
+<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script>
+  (function(){
+    emailjs.init("7sy0yXq1PNuRxiORR"); // Public Key
+  })();
+
+  const form = document.getElementById("contactForm");
+  const sendBtn = document.getElementById("sendBtn");
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    sendBtn.innerText = "Sending...";
+    sendBtn.disabled = true;
+
+    emailjs.sendForm("service_2if9nfi", "template_bu8b21e", this)
+      .then(() => {
+        alert("✅ Message sent successfully!");
+        form.reset();
+        sendBtn.innerText = "Send";
+        sendBtn.disabled = false;
+      }, (err) => {
+        alert("❌ Failed to send: " + JSON.stringify(err));
+        sendBtn.innerText = "Send";
+        sendBtn.disabled = false;
+      });
+  });
+</script>
+<!-- Floating WhatsApp Button (Left Top + Neon Glow, No Tooltip) -->
+<div class="whatsapp-wrapper">
+  <a href="https://wa.me/255628049786?text=Hello%20StreetKings%20Team!" target="_blank" class="whatsapp-btn">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+  </a>
+</div>
+
+<style>
+.whatsapp-btn {
+  position:fixed;
+  top:20px;
+  left:20px;
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:60px;
+  height:60px;
+  background:#25D366;
+  border-radius:50%;
+  box-shadow:0 0 25px #00fff2, 0 0 45px #00fff2 inset;
+  cursor:pointer;
+  animation:pulse 2s infinite;
+  text-decoration:none;
+}
+
+.whatsapp-btn img {
+  width:30px;
+  height:30px;
+  filter:drop-shadow(0 0 6px #00fff2);
+}
+
+@keyframes pulse {
+  0% { box-shadow:0 0 15px #00fff2, 0 0 30px #00fff2 inset; transform:scale(1); }
+  50% { box-shadow:0 0 30px #00fff2, 0 0 60px #00fff2 inset; transform:scale(1.1); }
+  100% { box-shadow:0 0 15px #00fff2, 0 0 30px #00fff2 inset; transform:scale(1); }
+}
+</style>
+    
+<!-- STREETKINGS360 Compact Bot (Top Right) -->
+<div id="bot-container" style="position:fixed; top:20px; right:20px; z-index:9999;">
+  <!-- Robot Icon -->
+  <div id="bot-icon" style="
+    width:60px; height:60px;
+    background:#12141b;
+    border:2px solid #00ffd5;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    box-shadow:0 0 15px #00ffd5;
+  ">
+    <img src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png" alt="Robot"
+      style="width:30px; height:30px; filter:drop-shadow(0 0 6px #00ffd5);" />
+  </div>
+
+  <!-- Chat Window (hidden by default) -->
+  <div id="streetking-bot" style="
+    display:none;
+    margin-top:10px;
+    width:360px; height:480px;
+    background:#12141b;
+    border:2px solid #00ffd5;
+    border-radius:16px;
+    box-shadow:0 0 25px #00ffd5;
+    font-family:'Arial', sans-serif;
+    color:#fff;
+    flex-direction:column;
+    overflow:hidden;
+    animation:fadeIn 0.3s ease;
+  ">
+    <!-- Header with Close Button -->
+    <div style="background:#0a0a0a; padding:12px; display:flex; justify-content:space-between; align-items:center; color:#00ffd5; font-weight:bold;">
+      <span>STREETKINGS360 BOT 🤖</span>
+      <span id="close-bot" style="cursor:pointer; color:#fff; font-size:18px;">✖</span>
+    </div>
+
+    <!-- Chat Window -->
+    <div id="chat-window" style="flex:1; padding:12px; overflow-y:auto; font-size:14px; background:#1a1d24;">
+      <!-- Messages appear here -->
+    </div>
+
+    <!-- Input Area -->
+    <div style="display:flex; border-top:1px solid #333; background:#0f1117;">
+      <input id="user-input" type="text" placeholder="Type your message..."
+        style="flex:1; padding:12px; border:none; background:#222; color:#fff;">
+      <button onclick="sendMessage()" style="background:#00ffd5; border:none; padding:12px; color:#111; font-weight:bold; cursor:pointer;">
+        ➤
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+@keyframes fadeIn {
+  from {opacity:0; transform:translateY(-10px);}
+  to {opacity:1; transform:translateY(0);}
+}
+</style>
+
+<script>
+// Toggle bot expand/collapse
+document.getElementById("bot-icon").addEventListener("click", function(){
+  document.getElementById("streetking-bot").style.display = "flex";
+});
+document.getElementById("close-bot").addEventListener("click", function(){
+  document.getElementById("streetking-bot").style.display = "none";
+});
+
+async function sendMessage() {
+  const input = document.getElementById("user-input");
+  const chat = document.getElementById("chat-window");
+
+  if(!input.value.trim()) return;
+
+  // User bubble
+  let userMsg = document.createElement("div");
+  userMsg.style.cssText = "background:#00ffd5; color:#111; padding:8px 12px; border-radius:12px; margin:6px 0; max-width:80%; align-self:flex-end; text-align:right; box-shadow:0 0 10px #00ffd5;";
+  userMsg.textContent = "👤 " + input.value;
+  chat.appendChild(userMsg);
+
+  try {
+    let res = await fetch("bot.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: input.value })
+    });
+    let data = await res.json();
+
+    // Bot bubble
+    let botMsg = document.createElement("div");
+    botMsg.style.cssText = "background:#1f2937; color:#00ffd5; padding:8px 12px; border-radius:12px; margin:6px 0; max-width:80%; align-self:flex-start; text-align:left; box-shadow:0 0 10px #00ffd5;";
+    botMsg.textContent = "🤖 " + data.reply;
+    chat.appendChild(botMsg);
+  } catch (err) {
+    let errorMsg = document.createElement("div");
+    errorMsg.style.cssText = "background:#f00; color:#fff; padding:8px 12px; border-radius:12px; margin:6px 0; max-width:80%; align-self:flex-start;";
+    errorMsg.textContent = "⚠️ Bot failed to respond.";
+    chat.appendChild(errorMsg);
+  }
+
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+<!-- Social Media Icons -->
+<div class="socials" style="display:flex; gap:14px; justify-content:center; margin:30px 0;">
+  <a href="https://youtube.com/@ongveeh360" target="_blank" style="width:32px; height:32px; background:#0f1624; border-radius:50%; display:flex; align-items:center; justify-content:center;">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube" style="width:18px; height:18px;" />
+  </a>
+  <a href="https://www.instagram.com/vinp269" target="_blank" style="width:32px; height:32px; background:#0f1624; border-radius:50%; display:flex; align-items:center; justify-content:center;">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384063.png" alt="Instagram" style="width:18px; height:18px;" />
+  </a>
+  <a href="https://www.tiktok.com/@toxic_vinny360" target="_blank" style="width:32px; height:32px; background:#0f1624; border-radius:50%; display:flex; align-items:center; justify-content:center;">
+    <img src="https://cdn-icons-png.flaticon.com/512/3046/3046122.png" alt="TikTok" style="width:18px; height:18px;" />
+  </a>
+  <a href="https://github.com/streetkings360" target="_blank" style="width:32px; height:32px; background:#0f1624; border-radius:50%; display:flex; align-items:center; justify-content:center;">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733553.png" alt="GitHub" style="width:18px; height:18px;" />
+  </a>
+</div>
+
+<!-- Footer -->
+<footer style="text-align:center; color:#aaa; padding:20px; font-size:14px;">
+  <p>© 2026 STREETKINGS — All rights reserved.</p>
+  <p style="font-size:12px; color:#777;">Built with pride • Fast, Clean, Bold • Stay connected</p>
+</footer>
+
+<!-- WhatsApp Pill CSS -->
+<style>
+.whatsapp-pill {
+  display: flex;
+  justify-content: center;
+  margin: 60px 0 20px; /* imepandishwa juu kidogo */
+}
+.whatsapp-pill a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #25D366;
+  color: #001014;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 0 10px rgba(37, 211, 102, 0.6);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.whatsapp-pill a:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 16px rgba(37, 211, 102, 0.9);
+}
+.whatsapp-pill img {
+  width: 20px;
+  height: 20px;
+  filter: drop-shadow(0 0 1px #fff);
+}
+</style>
