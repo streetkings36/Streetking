@@ -1,0 +1,23 @@
+{
+  "name": "streetking",
+  "version": "1.0.0",
+  "description": "STREETKINGS - Premium Modded Mobile Games",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/streetkings36/Streetking.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/streetkings36/Streetking/issues"
+  },
+  "homepage": "https://github.com/streetkings36/Streetking#readme",
+  "dependencies": {
+    "@vercel/speed-insights": "^2.0.0"
+  }
+}
